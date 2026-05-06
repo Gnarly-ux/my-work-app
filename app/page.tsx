@@ -280,6 +280,9 @@ export default function Home() {
   const [emailInput, setEmailInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
+  const [fontSize, setFontSize] = useState(16);
+  const [showSettings, setShowSettings] = useState(false);
+  
 
   const [titleInput, setTitleInput] = useState("");
   const [startDateInput, setStartDateInput] = useState(formatDateKey(new Date()));
@@ -897,7 +900,7 @@ async function handleLogin() {
   setAuthLoading(false);
 
   if (error) {
-    alert(`로그인 실패: ${error.message}`);
+    alert(`로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요.: ${error.message}`);
     return;
   }
 
@@ -924,7 +927,7 @@ async function handleSignup() {
     return;
   }
 
-  alert("회원가입 성공! 이메일 인증이 필요할 수 있어요.");
+  alert("가입이 완료되었습니다. 서비스 이용을 위해 로그인하시기 바랍니다.");
 }
 
 async function handleLogout() {
@@ -935,12 +938,15 @@ async function handleLogout() {
     return;
   }
 
-  alert("로그아웃됐어요.");
+  alert("로그아웃 성공!");
 }
 
 if (!user) {
   return (
-    <main className="min-h-screen bg-neutral-100 p-6 text-neutral-900">
+    <main
+  className="min-h-screen bg-neutral-100 px-4 py-6 sm:px-6 text-neutral-900"
+  style={{ fontSize: `${fontSize}px` }}
+>
       <div className="mx-auto flex min-h-[80vh] max-w-md items-center">
         <div className="w-full rounded-3xl bg-white p-6 shadow-sm">
           <p className="text-sm font-medium text-neutral-500">AUTH</p>
@@ -948,7 +954,7 @@ if (!user) {
             {authMode === "login" ? "로그인" : "회원가입"}
           </h1>
           <p className="mt-2 text-sm text-neutral-500">
-            로그인하면 네 일정만 저장되고 보이게 만들 거야.
+            로그인이 필요합니다.
           </p>
 
           <div className="mt-6 space-y-4">
@@ -1014,8 +1020,34 @@ if (!user) {
 }
 
   return (
-    <main className="min-h-screen bg-neutral-100 p-6 text-neutral-900">
+    <main
+  className="min-h-screen bg-neutral-100 px-4 py-6 sm:px-6 text-neutral-900"
+  style={{ fontSize: `${fontSize}px` }}
+>
       <div className="mx-auto max-w-7xl">
+        {showSettings && (
+          <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm">
+            <h2 className="mb-3 text-lg font-semibold">설정</h2>
+
+            <div className="flex items-center gap-2">
+              <span className="text-sm">글자 크기</span>
+
+              <button
+                onClick={() => setFontSize((prev) => Math.max(12, prev - 2))}
+                className="rounded-full bg-neutral-200 px-3 py-1 text-sm hover:bg-neutral-300"
+              >
+                A-
+              </button>
+
+              <button
+                onClick={() => setFontSize((prev) => Math.min(24, prev + 2))}
+                className="rounded-full bg-neutral-200 px-3 py-1 text-sm hover:bg-neutral-300"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+        )}
         <div className="mb-6 rounded-3xl bg-white p-6 shadow-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -1034,6 +1066,13 @@ if (!user) {
                   onClick={handleLogout}
                 >
                   로그아웃
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSettings((prev) => !prev)}
+                  className="rounded-full bg-neutral-200 px-3 py-2 hover:bg-neutral-300"
+                >
+                  ⚙
                 </button>
               </div>
             </div>
