@@ -280,10 +280,9 @@ export default function Home() {
   const [emailInput, setEmailInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [fontSize, setFontSize] = useState(16);
   const [showSettings, setShowSettings] = useState(false);
-  
-
   const [titleInput, setTitleInput] = useState("");
   const [startDateInput, setStartDateInput] = useState(formatDateKey(new Date()));
   const [endDateInput, setEndDateInput] = useState(formatDateKey(new Date()));
@@ -359,7 +358,9 @@ export default function Home() {
 
         if (schedule.allDay) {
           if (current.getHours() === 9 && current.getMinutes() < 1) {
-            setPopupSchedule(schedule);
+              if (notificationsEnabled) {
+                  setPopupSchedule(schedule);
+              }
             setNotifiedIds((prev) => [...prev, schedule.id]);
           }
           return;
@@ -367,7 +368,9 @@ export default function Home() {
 
         const start = timeToMinutes(schedule.start);
         if (currentMinutes >= start && currentMinutes < start + 1) {
-          setPopupSchedule(schedule);
+            if (notificationsEnabled) {
+            setPopupSchedule(schedule);
+          }
           setNotifiedIds((prev) => [...prev, schedule.id]);
           setSelectedDate(current);
           setCalendarMonth(new Date(current.getFullYear(), current.getMonth(), 1));
@@ -1028,6 +1031,26 @@ if (!user) {
         {showSettings && (
           <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm">
             <h2 className="mb-3 text-lg font-semibold">설정</h2>
+
+            <div className="mt-4 flex items-center justify-between rounded-2xl bg-neutral-100 p-3">
+  <div>
+    <p className="font-medium">일정 알림</p>
+    <p className="text-sm text-neutral-500">
+      일정 시간 팝업 표시
+    </p>
+  </div>
+
+  <button
+    onClick={() => setNotificationsEnabled((prev) => !prev)}
+    className={`rounded-full px-4 py-2 text-sm font-medium ${
+      notificationsEnabled
+        ? "bg-black text-white"
+        : "bg-neutral-300 text-neutral-700"
+    }`}
+  >
+    {notificationsEnabled ? "ON" : "OFF"}
+  </button>
+</div>
 
             <div className="flex items-center gap-2">
               <span className="text-sm">글자 크기</span>
